@@ -1,12 +1,28 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/site";
+
+// Meta CSP for GitHub Pages (which cannot set HTTP response headers).
+// Dev mode allows the Vite HMR websocket; production stays same-origin only.
+const csp = [
+	"default-src 'self'",
+	"script-src 'self' 'unsafe-inline'",
+	"style-src 'self' 'unsafe-inline'",
+	"img-src 'self' data: blob:",
+	"font-src 'self' data:",
+	import.meta.env.DEV ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+	"object-src 'none'",
+	"base-uri 'self'",
+	"form-action 'self'",
+].join("; ");
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<meta http-equiv="Content-Security-Policy" content={csp} />
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{site.title}</title>
